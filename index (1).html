@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#155eef">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BMB Market">
+<title>BMB Market | Buy • Sell • Grow</title>
+<style>
+:root{--blue:#155eef;--blue2:#0b45b8;--pale:#eff5ff;--ink:#152238;--muted:#667085;--line:#e5eaf2;--white:#fff;--bg:#f7f9fc}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1150px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:22px}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px;color:var(--blue);white-space:nowrap}.logo span{color:#172b4d}
+.search{flex:1;display:flex;background:#f2f5fa;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.search input{border:0;background:transparent;padding:13px;width:100%;outline:0}
+.search button{border:0;background:var(--blue);color:white;padding:0 18px;font-weight:700}
+.nav-actions{display:flex;gap:9px;align-items:center}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700}
+.primary{background:var(--blue);color:white}.primary:hover{background:var(--blue2)}.light{background:var(--pale);color:var(--blue)}
+.hero{background:linear-gradient(115deg,#1049bd,#2675f5);color:white;padding:42px 20px}
+.hero-inner{max-width:1110px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 12px;letter-spacing:-1.5px}.hero p{margin:0 0 22px;color:#e6efff;font-size:16px}
+.hero .btn{background:white;color:var(--blue);padding:13px 19px}.hero-mark{font-size:100px;opacity:.95}
+.wrap{max-width:1110px;margin:28px auto;padding:0 20px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.section-head h2{margin:0;font-size:23px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cat{background:white;border:1px solid var(--line);border-radius:14px;padding:17px 10px;text-align:center;color:var(--ink);font-weight:700}
+.cat .emoji{font-size:27px;display:block;margin-bottom:8px}.cat.active{border:2px solid var(--blue);background:var(--pale);color:var(--blue)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:27px 0 15px}.toolbar p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.photo{height:170px;background:#edf2fa;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#8b9ab1;font-size:45px}
+.photo img{width:100%;height:100%;object-fit:cover}.card-body{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card h3{font-size:16px;margin:0;line-height:1.35}.price{font-weight:900;color:var(--blue);font-size:19px}.meta{font-size:12px;color:var(--muted)}
+.card-actions{display:flex;gap:8px;margin-top:7px}.card-actions a,.card-actions button{flex:1;text-align:center;text-decoration:none;padding:10px 8px;border-radius:9px;font-weight:700;font-size:12px;border:0}
+.contact{background:#e8f7ee;color:#137547}.report{background:#f2f4f7;color:#475467}
+.empty{background:white;border:1px dashed #cbd5e1;border-radius:15px;padding:45px 15px;text-align:center;color:var(--muted);grid-column:1/-1}
+footer{background:#102b59;color:#dbe7ff;padding:30px 20px;margin-top:55px}footer .inner{max-width:1110px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer strong{color:white}
+.modal-back{display:none;position:fixed;inset:0;background:#0b1730a8;z-index:10;padding:18px;overflow:auto;align-items:center;justify-content:center}
+.modal-back.open{display:flex}.modal{background:white;border-radius:18px;width:min(560px,100%);padding:24px;box-shadow:0 20px 70px #0003}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.modal h2{margin:0}.close{border:0;background:#f2f4f7;border-radius:8px;padding:8px 11px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700;color:#344054}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:9px;outline-color:var(--blue)}
+.field textarea{min-height:80px;resize:vertical}.hint{font-size:12px;color:var(--muted);line-height:1.5}.submit{width:100%;margin-top:17px;padding:13px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#142b4d;color:white;padding:12px 18px;border-radius:10px;display:none;z-index:20;max-width:90%;text-align:center}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(3,1fr)}.hero-mark{font-size:75px}}
+@media(max-width:600px){.nav{flex-wrap:wrap;gap:11px;padding:12px 14px}.logo{font-size:21px}.search{order:3;flex-basis:100%}.nav-actions{margin-left:auto}.nav-actions .btn{padding:10px 12px}.hero{padding:32px 17px}.hero-mark{display:none}.wrap{padding:0 14px;margin:23px auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.photo{height:135px}.card-body{padding:11px}.card h3{font-size:14px}.price{font-size:17px}.categories{gap:8px}.cat{padding:13px 5px;font-size:12px}.cat .emoji{font-size:23px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="nav">
+  <a class="logo" href="#" style="text-decoration:none">BMB <span>MARKET</span></a>
+  <div class="search"><input id="searchInput" placeholder="Search products, brands and more..." aria-label="Search products"><button id="searchBtn">Search</button></div>
+  <div class="nav-actions"><button class="btn light" id="sellTop">＋ Sell</button></div>
+ </div>
+</header>
+<section class="hero">
+ <div class="hero-inner">
+  <div><h1>Buy. Sell. Grow.</h1><p>Discover great deals from sellers across Nigeria.</p><button class="btn" id="sellHero">Start selling for free</button></div>
+  <div class="hero-mark" aria-hidden="true">🛍️</div>
+ </div>
+</section>
+<main class="wrap">
+ <div class="section-head"><h2>Shop by category</h2></div>
+ <div class="categories" id="categories">
+  <button class="cat active" data-cat="All"><span class="emoji">🛒</span>All items</button>
+  <button class="cat" data-cat="Phones & Tablets"><span class="emoji">📱</span>Phones</button>
+  <button class="cat" data-cat="Fashion"><span class="emoji">👕</span>Fashion</button>
+  <button class="cat" data-cat="Food & Groceries"><span class="emoji">🌾</span>Food</button>
+  <button class="cat" data-cat="Electronics"><span class="emoji">💻</span>Electronics</button>
+  <button class="cat" data-cat="Home & Living"><span class="emoji">🛋️</span>Home</button>
+ </div>
+ <div class="toolbar"><h2 style="margin:0;font-size:23px">Latest products</h2><p id="count">0 products</p></div>
+ <section class="grid" id="products"></section>
+</main>
+<footer><div class="inner"><div><strong>BMB MARKET</strong><p>Buy • Sell • Grow</p></div><div>Connecting buyers and sellers across Nigeria.<br><small>Trade carefully. Meet safely and verify items before payment.</small></div><div>© <span id="year"></span> BMB Market</div></div></footer>
+
+<div class="modal-back" id="sellModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal">
+  <div class="modal-head"><h2 id="modalTitle">List a product</h2><button class="close" id="closeModal" aria-label="Close">✕</button></div>
+  <p class="hint">Add accurate details. Your listing will appear in this browser demo immediately. Never post passwords or sensitive personal information.</p>
+  <form id="productForm">
+   <div class="form-grid">
+    <div class="field full"><label for="pname">Product name *</label><input id="pname" maxlength="70" required placeholder="e.g. Samsung Galaxy A15"></div>
+    <div class="field"><label for="price">Price (₦) *</label><input id="price" type="number" min="1" step="1" required placeholder="85000"></div>
+    <div class="field"><label for="category">Category *</label><select id="category" required><option value="">Choose category</option><option>Phones & Tablets</option><option>Fashion</option><option>Food & Groceries</option><option>Electronics</option><option>Home & Living</option><option>Vehicles</option><option>Other</option></select></div>
+    <div class="field"><label for="state">State *</label><select id="state" required><option value="">Choose state</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>FCT Abuja</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option></select></div>
+    <div class="field"><label for="seller">Seller name *</label><input id="seller" maxlength="50" required placeholder="Your business name"></div>
+    <div class="field"><label for="phone">WhatsApp number *</label><input id="phone" type="tel" maxlength="18" required placeholder="e.g. 08012345678"></div>
+    <div class="field"><label for="photo">Product image (optional)</label><input id="photo" type="file" accept="image/*"></div>
+    <div class="field full"><label for="description">Description</label><textarea id="description" maxlength="350" placeholder="Condition, size, delivery details..."></textarea></div>
+   </div>
+   <p class="hint">Listings appear immediately in this demo. On the public version, add reporting and moderation controls to help prevent scams and prohibited items.</p>
+   <button class="btn primary submit" type="submit">Publish product</button>
+  </form>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const KEY='bmb_market_products_v1';
+const starter=[
+ {id:'demo1',name:'Premium Quality Rice (50kg)',price:78000,category:'Food & Groceries',state:'Kano',seller:'BMB Rice',phone:'08000000000',description:'Quality rice. Contact seller to confirm availability.',emoji:'🌾'},
+ {id:'demo2',name:'Smartphone – 128GB',price:185000,category:'Phones & Tablets',state:'Lagos',seller:'Demo Gadgets',phone:'08000000000',description:'Demo listing. Confirm condition and warranty with seller.',emoji:'📱'},
+ {id:'demo3',name:'Classic Sneakers',price:28000,category:'Fashion',state:'FCT Abuja',seller:'City Fashion',phone:'08000000000',description:'Demo listing. Ask seller about sizes.',emoji:'👟'},
+ {id:'demo4',name:'Home Blender',price:42000,category:'Electronics',state:'Kaduna',seller:'Home Essentials',phone:'08000000000',description:'Demo listing for preview.',emoji:'🔌'}
+];
+let products=loadProducts(),activeCategory='All';
+function loadProducts(){try{const x=JSON.parse(localStorage.getItem(KEY));return Array.isArray(x)?x:starter}catch{return starter}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(products))}catch{toast('Storage is full. Try a smaller image.')}} 
+function safeText(v){return String(v??'')}
+function formatPrice(n){return '₦'+Number(n).toLocaleString('en-NG')}
+function escapeHtml(s){return safeText(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const q=document.getElementById('searchInput').value.trim().toLowerCase();
+ const list=products.filter(p=>(activeCategory==='All'||p.category===activeCategory)&&[p.name,p.category,p.state,p.seller].some(v=>safeText(v).toLowerCase().includes(q)));
+ document.getElementById('count').textContent=`${list.length} product${list.length===1?'':'s'}`;
+ const root=document.getElementById('products');root.innerHTML='';
+ if(!list.length){root.innerHTML='<div class="empty"><div style="font-size:35px">🔎</div><h3>No products found</h3><p>Try another search or category.</p></div>';return}
+ list.forEach(p=>{
+  const card=document.createElement('article');card.className='card';
+  const visual=p.image?`<img src="${p.image}" alt="${escapeHtml(p.name)}">`:`<span>${p.emoji||'📦'}</span>`;
+  const wa=whatsapp(p.phone);
+  card.innerHTML=`<div class="photo">${visual}</div><div class="card-body"><div class="meta">${escapeHtml(p.category)} · ${escapeHtml(p.state)}</div><h3>${escapeHtml(p.name)}</h3><div class="price">${formatPrice(p.price)}</div><div class="meta">Seller: ${escapeHtml(p.seller)}</div><div class="card-actions"><a class="contact" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a><button class="report" type="button">Report</button></div></div>`;
+  card.querySelector('.report').addEventListener('click',()=>toast('Report noted in this demo. Public launch needs a real report-review system.'));
+  root.appendChild(card);
+ });
+}
+function whatsapp(raw){let n=safeText(raw).replace(/\D/g,'');if(n.startsWith('0'))n='234'+n.slice(1);if(n.startsWith('234'))return 'https://wa.me/'+n;return 'https://wa.me/'+n}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3000)}
+function openModal(){document.getElementById('sellModal').classList.add('open')}
+function closeModal(){document.getElementById('sellModal').classList.remove('open')}
+document.getElementById('sellTop').onclick=openModal;document.getElementById('sellHero').onclick=openModal;document.getElementById('closeModal').onclick=closeModal;
+document.getElementById('sellModal').addEventListener('click',e=>{if(e.target.id==='sellModal')closeModal()});
+document.getElementById('searchInput').addEventListener('input',render);document.getElementById('searchBtn').onclick=render;
+document.getElementById('categories').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;activeCategory=b.dataset.cat;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===b));render()});
+document.getElementById('productForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const file=document.getElementById('photo').files[0];
+ const create=imageData=>{
+  const phone=document.getElementById('phone').value.trim();
+  if(phone.replace(/\D/g,'').length<10){toast('Please enter a valid phone number.');return}
+  const p={id:'p'+Date.now(),name:document.getElementById('pname').value.trim(),price:Number(document.getElementById('price').value),category:document.getElementById('category').value,state:document.getElementById('state').value,seller:document.getElementById('seller').value.trim(),phone,description:document.getElementById('description').value.trim(),image:imageData||'',emoji:'📦'};
+  products.unshift(p);save();render();e.target.reset();closeModal();toast('Product published in this browser demo!');
+ };
+ if(file){if(file.size>900000){toast('Please choose an image smaller than 900 KB.');return}const r=new FileReader();r.onload=()=>create(r.result);r.readAsDataURL(file)}else create('');
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+render();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
